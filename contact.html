@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us — frnz-store</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="frnz-style.css" />
+</head>
+<body data-page="contact">
+
+<div id="toast" class="toast"></div>
+
+<header id="siteHeader" class="bg-white border-b border-gray-200/80 sticky top-0 z-50 backdrop-blur-sm bg-white/90"></header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8 md:p-14 mb-10 text-center">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-3">Get in Touch</h1>
+        <p class="text-blue-100 max-w-xl mx-auto">Questions about an order, delivery, or the catalog? We're here for it.</p>
+    </section>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100">
+            <h2 class="font-bold text-gray-800 text-lg mb-5"><i class="fa-solid fa-phone text-blue-600 mr-2"></i>Phone &amp; WhatsApp</h2>
+            <div class="space-y-4">
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-phone text-blue-600 mt-1"></i>
+                    <div><div class="text-xs text-gray-400">Customer Care</div><a href="tel:+256709423698" class="font-semibold text-gray-800 hover:text-blue-600">+256 709 423 698</a></div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fa-brands fa-whatsapp text-blue-600 mt-1"></i>
+                    <div><div class="text-xs text-gray-400">WhatsApp Business</div><a href="https://wa.me/256709423698" target="_blank" class="font-semibold text-gray-800 hover:text-blue-600">Chat with us</a></div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-envelope text-blue-600 mt-1"></i>
+                    <div><div class="text-xs text-gray-400">Email</div><a href="mailto:hello@frnzstore.ug" class="font-semibold text-gray-800 hover:text-blue-600">hello@frnzstore.ug</a></div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-clock text-blue-600 mt-1"></i>
+                    <div><div class="text-xs text-gray-400">Hours</div><div class="font-semibold text-gray-800">Mon–Sat, 8:00 AM – 9:00 PM</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100">
+            <h2 class="font-bold text-gray-800 text-lg mb-5"><i class="fa-regular fa-paper-plane text-blue-600 mr-2"></i>Send a Message</h2>
+            <form id="contactForm" class="space-y-4">
+                <input type="text" placeholder="Your name" class="input-float" required>
+                <input type="email" placeholder="Your email" class="input-float" required>
+                <textarea placeholder="How can we help?" rows="4" class="input-float !rounded-2xl" required></textarea>
+                <button type="submit" class="btn-primary w-full justify-center"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Frequently Asked Questions</h2>
+        <div id="faqList" class="max-w-3xl mx-auto space-y-3"></div>
+    </section>
+
+</main>
+
+<footer id="siteFooter" class="bg-gray-900 text-gray-300 mt-12"></footer>
+
+<script src="frnz-app.js"></script>
+<script>
+    const FAQS = [
+        ['How fast is delivery?', 'Orders placed before 4:00 PM within Kampala are usually delivered the same day. Upcountry orders take 1-3 business days.'],
+        ['What payment methods do you accept?', 'Cash on delivery, Mobile Money (MTN & Airtel), and card — pick whichever suits you at checkout.'],
+        ['Can I change or cancel my order?', "Yes — reach out as soon as possible. Once an order is out for delivery, changes aren't possible."],
+        ['What if an item arrives faulty or wrong?', "Contact us within 48 hours of delivery and we'll arrange a replacement or refund."],
+        ['Do I need an account to order?', 'No account is required to check out, but creating one lets you track order history and save addresses.']
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('faqList').innerHTML = FAQS.map(([q, a], i) => `
+            <div class="border border-gray-100 rounded-xl overflow-hidden">
+                <button type="button" class="faq-toggle w-full flex justify-between items-center text-left px-5 py-4 font-semibold text-gray-800 bg-gray-50 hover:bg-gray-100 transition" data-target="faq-${i}">
+                    <span>${q}</span><i class="fa-solid fa-chevron-down text-sm text-gray-400"></i>
+                </button>
+                <div id="faq-${i}" class="hidden px-5 py-4 text-gray-600 text-sm">${a}</div>
+            </div>
+        `).join('');
+
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById(btn.dataset.target).classList.toggle('hidden');
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Message sent! We\'ll get back to you shortly.', 'success');
+            e.target.reset();
+        });
+    });
+</script>
+</body>
+</html>

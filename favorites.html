@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Favorites — frnz-store</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="frnz-style.css" />
+</head>
+<body data-page="favorites">
+
+<div id="toast" class="toast"></div>
+
+<header id="siteHeader" class="bg-white border-b border-gray-200/80 sticky top-0 z-50 backdrop-blur-sm bg-white/90"></header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6"><i class="fa-solid fa-heart text-red-500 mr-2"></i>My Favorites</h1>
+    <div id="favoritesGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+</main>
+
+<footer id="siteFooter" class="bg-gray-900 text-gray-300 mt-12"></footer>
+
+<script src="frnz-app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => renderFavoritesPage());
+</script>
+</body>
+</html>

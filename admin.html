@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — frnz-store</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="frnz-style.css" />
+</head>
+<body class="bg-gray-50">
+
+<div id="toast" class="toast"></div>
+
+<!-- ─── LOGIN GATE ─── -->
+<div id="loginGate" class="min-h-screen flex items-center justify-center px-4">
+    <div class="bg-white rounded-3xl p-9 shadow-sm border border-gray-100 max-w-sm w-full text-center">
+        <div class="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4"><i class="fa-solid fa-lock"></i></div>
+        <h1 class="text-xl font-bold text-gray-800 mb-1">Admin Login</h1>
+        <p class="text-sm text-gray-500 mb-6">Enter the admin password to manage the store.</p>
+        <input type="password" id="adminPassword" placeholder="Password" class="input-float text-center mb-4" onkeydown="if(event.key==='Enter') adminLogin()">
+        <button onclick="adminLogin()" class="btn-primary w-full justify-center"><i class="fa-solid fa-right-to-bracket"></i> Log In</button>
+        <p id="loginError" class="hidden text-red-500 text-sm mt-3">Incorrect password. Try again.</p>
+        <a href="index.html" class="block text-sm text-gray-400 hover:text-blue-600 mt-5">&larr; Back to store</a>
+    </div>
+</div>
+
+<!-- ─── ADMIN APP ─── -->
+<div id="adminApp" class="hidden flex flex-col md:flex-row">
+
+    <aside class="admin-sidebar">
+        <div class="flex items-center gap-2 text-lg font-extrabold mb-8 px-2">
+            <span class="text-blue-500">frnz</span><span class="text-white">admin</span>
+        </div>
+        <div class="flex flex-col gap-1">
+            <a href="#" class="admin-nav-link active" data-section="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="#" class="admin-nav-link" data-section="products"><i class="fa-solid fa-boxes-stacked"></i> Products</a>
+            <a href="#" class="admin-nav-link" data-section="categories"><i class="fa-solid fa-tags"></i> Categories</a>
+            <a href="#" class="admin-nav-link" data-section="orders"><i class="fa-solid fa-receipt"></i> Orders</a>
+            <a href="#" class="admin-nav-link" data-section="customers"><i class="fa-solid fa-users"></i> Customers</a>
+            <a href="index.html" class="mt-4"><i class="fa-solid fa-store"></i> View Storefront</a>
+            <a href="#" onclick="adminLogout()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-5 md:p-8 max-w-6xl mx-auto w-full">
+
+        <!-- Dashboard -->
+        <section id="section-dashboard" class="admin-section active">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">Dashboard</h1>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="admin-stat bg-white rounded-2xl p-5 shadow-sm border border-gray-100"></div>
+                <div class="admin-stat bg-white rounded-2xl p-5 shadow-sm border border-gray-100"></div>
+                <div class="admin-stat bg-white rounded-2xl p-5 shadow-sm border border-gray-100"></div>
+                <div class="admin-stat bg-white rounded-2xl p-5 shadow-sm border border-gray-100"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="font-bold text-gray-800 mb-4">Recent Orders</h3>
+                <div id="dashboardRecentOrders"></div>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section id="section-products" class="admin-section">
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+                <h1 class="text-2xl font-bold text-gray-800">Products</h1>
+                <button id="addProductBtn" class="btn-primary !py-2 !px-5 text-sm"><i class="fa-solid fa-plus"></i> Add Product</button>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mb-5">
+                <input type="text" id="prodSearch" placeholder="Search products..." class="input-box flex-1 min-w-[180px] text-sm">
+                <select id="prodCatFilter" class="input-box !w-auto text-sm"><option value="all">All Categories</option></select>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50 text-left text-xs uppercase text-gray-400">
+                            <th class="p-4">Product</th><th class="p-4">Category</th><th class="p-4">Price</th><th class="p-4">Stock</th><th class="p-4">New</th><th class="p-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="section-categories" class="admin-section">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">Categories</h1>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-800 mb-4">Add Category</h3>
+                    <form id="categoryForm" class="space-y-3">
+                        <input type="text" id="catLabel" placeholder="Category name (e.g. Sportswear)" class="input-box" required>
+                        <input type="url" id="catImage" placeholder="Cover image URL" class="input-box" required>
+                        <button type="submit" class="btn-primary w-full justify-center !py-2.5"><i class="fa-solid fa-plus"></i> Add Category</button>
+                    </form>
+                </div>
+
+                <div class="md:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-800 mb-4">All Categories</h3>
+                    <div id="categoriesList" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders -->
+        <section id="section-orders" class="admin-section">
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+                <h1 class="text-2xl font-bold text-gray-800">Orders</h1>
+                <select id="orderStatusFilter" class="input-box !w-auto text-sm">
+                    <option value="all">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="delivering">Delivering</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div id="ordersList" class="space-y-4"></div>
+        </section>
+
+        <!-- Customers -->
+        <section id="section-customers" class="admin-section">
+            <h1 class="text-2xl font-bold text-gray-800 mb-6">Customers</h1>
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50 text-left text-xs uppercase text-gray-400">
+                            <th class="p-4">Name</th><th class="p-4">Email</th><th class="p-4">Phone</th><th class="p-4">Orders</th><th class="p-4">Total Spent</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Add/Edit Product Modal -->
+<div id="productModal" class="hidden fixed inset-0 bg-black/50 z-[999] flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-7 max-w-md w-full max-h-[90vh] overflow-y-auto">
+        <h2 class="text-xl font-bold text-gray-800 mb-5" id="productModalTitle">Add Product</h2>
+        <form id="productForm" class="space-y-3">
+            <input type="hidden" id="pId">
+            <input type="text" id="pName" placeholder="Product name" class="input-box" required>
+            <select id="pCategory" class="input-box" required></select>
+            <div class="flex gap-3">
+                <input type="number" id="pPrice" placeholder="Price (UGX)" min="0" class="input-box" required>
+                <input type="number" id="pOldPrice" placeholder="Old price (optional)" min="0" class="input-box">
+            </div>
+            <input type="url" id="pImage" placeholder="Image URL" class="input-box" required>
+            <textarea id="pDescription" placeholder="Description" rows="2" class="input-box"></textarea>
+            <div class="flex gap-4 items-center">
+                <select id="pStock" class="input-box"><option value="in-stock">In Stock</option><option value="out-of-stock">Out of Stock</option></select>
+                <label class="flex items-center gap-2 text-sm text-gray-600 whitespace-nowrap"><input type="checkbox" id="pIsNew" class="accent-blue-600"> Mark as New</label>
+            </div>
+            <div class="flex gap-3 pt-2">
+                <button type="button" id="cancelProductBtn" class="btn-outline flex-1 justify-center">Cancel</button>
+                <button type="submit" class="btn-primary flex-1 justify-center">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="frnz-app.js"></script>
+<script>
+    /* ---------------- Auth gate ---------------- */
+    function adminLogin() {
+        const val = document.getElementById('adminPassword').value;
+        if (val === ADMIN_PASSWORD) {
+            sessionStorage.setItem('frnzAdminLoggedIn', 'true');
+            showAdminApp();
+        } else {
+            document.getElementById('loginError').classList.remove('hidden');
+        }
+    }
+    function adminLogout() {
+        sessionStorage.removeItem('frnzAdminLoggedIn');
+        location.reload();
+    }
+    function showAdminApp() {
+        document.getElementById('loginGate').classList.add('hidden');
+        document.getElementById('adminApp').classList.remove('hidden');
+        initAdmin();
+    }
+    if (sessionStorage.getItem('frnzAdminLoggedIn') === 'true') {
+        document.addEventListener('DOMContentLoaded', showAdminApp);
+    }
+
+    /* ---------------- Sidebar section switching ---------------- */
+    function switchAdminSection(section) {
+        document.querySelectorAll('.admin-section').forEach(s => s.classList.toggle('active', s.id === `section-${section}`));
+        document.querySelectorAll('.admin-nav-link').forEach(l => l.classList.toggle('active', l.dataset.section === section));
+        if (section === 'dashboard') renderDashboard();
+        if (section === 'products') renderProductsTable();
+        if (section === 'categories') renderCategoriesList();
+        if (section === 'orders') renderOrdersList();
+        if (section === 'customers') renderCustomersTable();
+    }
+
+    /* ---------------- Dashboard ---------------- */
+    function renderDashboard() {
+        const products = loadProducts();
+        const orders = loadOrders();
+        const accounts = loadAccounts();
+        const revenue = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+
+        const stats = document.querySelectorAll('.admin-stat');
+        const data = [
+            { label: 'Total Revenue', value: money(revenue) },
+            { label: 'Orders', value: orders.length },
+            { label: 'Customers', value: accounts.length },
+            { label: 'Products', value: products.length }
+        ];
+        stats.forEach((el, i) => {
+            el.innerHTML = `<div class="text-2xl font-bold text-gray-800">${data[i].value}</div><div class="text-sm text-gray-500 mt-1">${data[i].label}</div>`;
+        });
+
+        const recent = orders.slice().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 5);
+        document.getElementById('dashboardRecentOrders').innerHTML = recent.length
+            ? recent.map(o => `
+                <div class="flex justify-between items-center py-3 border-b border-gray-100 last:border-0 text-sm">
+                    <div><span class="font-semibold text-gray-800">#${o.orderNumber}</span> <span class="text-gray-400">— ${o.customer.name}</span></div>
+                    <div class="flex items-center gap-3"><span class="status-pill status-${o.status || 'pending'}">${o.status || 'pending'}</span><span class="font-semibold">${money(o.total)}</span></div>
+                </div>
+            `).join('')
+            : `<div class="text-gray-400 text-sm py-4 text-center">No orders yet.</div>`;
+    }
+
+    /* ---------------- Products management ---------------- */
+    function populateCategorySelects() {
+        const cats = loadCategories();
+        document.getElementById('pCategory').innerHTML = cats.map(c => `<option value="${c.key}">${c.label}</option>`).join('');
+        document.getElementById('prodCatFilter').innerHTML = `<option value="all">All Categories</option>` + cats.map(c => `<option value="${c.key}">${c.label}</option>`).join('');
+    }
+
+    function renderProductsTable() {
+        const search = document.getElementById('prodSearch').value.trim().toLowerCase();
+        const catFilter = document.getElementById('prodCatFilter').value;
+        const products = loadProducts().filter(p => {
+            const matchSearch = !search || p.name.toLowerCase().includes(search);
+            const matchCat = catFilter === 'all' || p.category === catFilter;
+            return matchSearch && matchCat;
+        });
+
+        const tbody = document.getElementById('productsTableBody');
+        if (products.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-10 text-gray-400">No products found.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = products.map(p => `
+            <tr class="border-t border-gray-100">
+                <td class="p-4"><div class="flex items-center gap-3"><img src="${p.image}" class="w-10 h-10 rounded-lg object-cover"><span class="font-semibold text-gray-800">${p.name}</span></div></td>
+                <td class="p-4"><span class="badge">${categoryLabel(p.category)}</span></td>
+                <td class="p-4">${money(p.price)}</td>
+                <td class="p-4"><button class="stock-pill ${p.stock === 'out-of-stock' ? 'out' : 'in'}" onclick="toggleProductStock(${p.id})">${p.stock === 'out-of-stock' ? 'Out of Stock' : 'In Stock'}</button></td>
+                <td class="p-4">${p.isNew ? '<i class="fa-solid fa-check text-emerald-500"></i>' : '<i class="fa-solid fa-minus text-gray-300"></i>'}</td>
+                <td class="p-4"><div class="flex gap-2">
+                    <button onclick="editProduct(${p.id})" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100"><i class="fa-solid fa-pen"></i></button>
+                    <button onclick="deleteProduct(${p.id})" class="w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-100"><i class="fa-solid fa-trash"></i></button>
+                </div></td>
+            </tr>
+        `).join('');
+    }
+
+    function toggleProductStock(id) {
+        const products = loadProducts();
+        const p = products.find(p => p.id === id);
+        if (!p) return;
+        p.stock = p.stock === 'in-stock' ? 'out-of-stock' : 'in-stock';
+        saveProducts(products);
+        renderProductsTable();
+        showToast(`"${p.name}" marked as ${p.stock === 'in-stock' ? 'In Stock' : 'Out of Stock'}`, 'success');
+    }
+
+    function deleteProduct(id) {
+        let products = loadProducts();
+        const p = products.find(p => p.id === id);
+        if (!p) return;
+        if (!confirm(`Delete "${p.name}" permanently?`)) return;
+        products = products.filter(p => p.id !== id);
+        saveProducts(products);
+        renderProductsTable();
+        showToast(`"${p.name}" deleted`, 'success');
+    }
+
+    function editProduct(id) {
+        const p = loadProducts().find(p => p.id === id);
+        if (!p) return;
+        document.getElementById('productModalTitle').textContent = 'Edit Product';
+        document.getElementById('pId').value = p.id;
+        document.getElementById('pName').value = p.name;
+        document.getElementById('pCategory').value = p.category;
+        document.getElementById('pPrice').value = p.price;
+        document.getElementById('pOldPrice').value = p.oldPrice || '';
+        document.getElementById('pImage').value = p.image;
+        document.getElementById('pDescription').value = p.description || '';
+        document.getElementById('pStock').value = p.stock;
+        document.getElementById('pIsNew').checked = !!p.isNew;
+        document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function openAddProductModal() {
+        document.getElementById('productForm').reset();
+        document.getElementById('pId').value = '';
+        document.getElementById('productModalTitle').textContent = 'Add Product';
+        document.getElementById('productModal').classList.remove('hidden');
+    }
+    function closeProductModal() { document.getElementById('productModal').classList.add('hidden'); }
+
+    /* ---------------- Categories management ---------------- */
+    function renderCategoriesList() {
+        const cats = loadCategories();
+        const products = loadProducts();
+        document.getElementById('categoriesList').innerHTML = cats.map(c => `
+            <div class="flex items-center gap-3 p-3 border border-gray-100 rounded-xl">
+                <img src="${c.image}" class="w-12 h-12 rounded-lg object-cover">
+                <div class="flex-1">
+                    <div class="font-semibold text-gray-800">${c.label}</div>
+                    <div class="text-xs text-gray-400">${products.filter(p => p.category === c.key).length} products</div>
+                </div>
+                <button onclick="deleteCategory('${c.key}')" class="w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-100"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `).join('');
+    }
+
+    function deleteCategory(key) {
+        const products = loadProducts();
+        if (products.some(p => p.category === key)) {
+            showToast('Move or remove products in this category first', 'error');
+            return;
+        }
+        let cats = loadCategories();
+        cats = cats.filter(c => c.key !== key);
+        saveCategories(cats);
+        populateCategorySelects();
+        renderCategoriesList();
+        showToast('Category removed', 'success');
+    }
+
+    /* ---------------- Orders management ---------------- */
+    function renderOrdersList() {
+        const filter = document.getElementById('orderStatusFilter').value;
+        let orders = loadOrders().slice().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        if (filter !== 'all') orders = orders.filter(o => (o.status || 'pending') === filter);
+
+        const container = document.getElementById('ordersList');
+        if (orders.length === 0) {
+            container.innerHTML = `<div class="bg-white rounded-2xl border border-gray-100 text-center py-12 text-gray-400">No orders found.</div>`;
+            return;
+        }
+        container.innerHTML = orders.map(o => `
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+                <div class="flex justify-between items-start flex-wrap gap-3 mb-3">
+                    <div>
+                        <div class="font-bold text-gray-800">Order #${o.orderNumber}</div>
+                        <div class="text-xs text-gray-400">${new Date(o.timestamp).toLocaleDateString()} at ${new Date(o.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+                    </div>
+                    <select class="input-box !w-auto !py-1.5 text-xs font-semibold" onchange="updateOrderStatus(${o.id}, this.value)">
+                        ${['pending', 'processing', 'delivering', 'delivered', 'cancelled'].map(s => `<option value="${s}" ${s === (o.status || 'pending') ? 'selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3 text-sm mb-3">
+                    <div><div class="text-xs text-gray-400">Customer</div><div class="font-semibold">${o.customer.name}</div></div>
+                    <div><div class="text-xs text-gray-400">Phone</div><div class="font-semibold">${o.customer.phone}</div></div>
+                    <div><div class="text-xs text-gray-400">Payment</div><div class="font-semibold">${o.paymentMethod}</div></div>
+                </div>
+                <div class="text-sm text-gray-600 mb-2">${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</div>
+                <div class="flex justify-between font-bold text-gray-800 pt-2 border-t border-gray-100"><span>Total</span><span>${money(o.total)}</span></div>
+            </div>
+        `).join('');
+    }
+
+    function updateOrderStatus(id, status) {
+        const orders = loadOrders();
+        const o = orders.find(o => o.id === id);
+        if (!o) return;
+        o.status = status;
+        saveOrders(orders);
+        renderOrdersList();
+        renderDashboard();
+        showToast(`Order #${o.orderNumber} marked as ${status}`, 'success');
+    }
+
+    /* ---------------- Customers ---------------- */
+    function renderCustomersTable() {
+        const accounts = loadAccounts();
+        const orders = loadOrders();
+        const tbody = document.getElementById('customersTableBody');
+        if (accounts.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-gray-400">No registered customers yet.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = accounts.map(a => {
+            const custOrders = orders.filter(o => o.customerEmail === a.email);
+            const spent = custOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+            return `
+                <tr class="border-t border-gray-100">
+                    <td class="p-4 font-semibold text-gray-800">${a.name}</td>
+                    <td class="p-4">${a.email}</td>
+                    <td class="p-4">${a.phone || '—'}</td>
+                    <td class="p-4">${custOrders.length}</td>
+                    <td class="p-4 font-semibold">${money(spent)}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    /* ---------------- Init ---------------- */
+    function initAdmin() {
+        populateCategorySelects();
+        renderDashboard();
+
+        document.querySelectorAll('.admin-nav-link').forEach(link => {
+            link.addEventListener('click', (e) => { e.preventDefault(); switchAdminSection(link.dataset.section); });
+        });
+
+        document.getElementById('addProductBtn').addEventListener('click', openAddProductModal);
+        document.getElementById('cancelProductBtn').addEventListener('click', closeProductModal);
+
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('pId').value;
+            const products = loadProducts();
+            const payload = {
+                name: document.getElementById('pName').value.trim(),
+                category: document.getElementById('pCategory').value,
+                price: parseFloat(document.getElementById('pPrice').value),
+                oldPrice: document.getElementById('pOldPrice').value ? parseFloat(document.getElementById('pOldPrice').value) : null,
+                image: document.getElementById('pImage').value.trim(),
+                description: document.getElementById('pDescription').value.trim(),
+                stock: document.getElementById('pStock').value,
+                isNew: document.getElementById('pIsNew').checked
+            };
+            if (!payload.name || !payload.category || !payload.price || !payload.image) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            if (id) {
+                const p = products.find(p => p.id == id);
+                Object.assign(p, payload);
+                showToast(`"${payload.name}" updated`, 'success');
+            } else {
+                products.unshift({ id: Date.now(), rating: 4.5, reviews: 0, ...payload });
+                showToast(`"${payload.name}" added`, 'success');
+            }
+            saveProducts(products);
+            closeProductModal();
+            renderProductsTable();
+            renderDashboard();
+        });
+
+        document.getElementById('prodSearch').addEventListener('input', renderProductsTable);
+        document.getElementById('prodCatFilter').addEventListener('change', renderProductsTable);
+        document.getElementById('orderStatusFilter').addEventListener('change', renderOrdersList);
+
+        document.getElementById('categoryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const label = document.getElementById('catLabel').value.trim();
+            const image = document.getElementById('catImage').value.trim();
+            if (!label || !image) { showToast('Please fill in all fields', 'error'); return; }
+            const key = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            const cats = loadCategories();
+            if (cats.some(c => c.key === key)) { showToast('That category already exists', 'error'); return; }
+            cats.push({ key, label, icon: 'fa-tag', image });
+            saveCategories(cats);
+            populateCategorySelects();
+            renderCategoriesList();
+            document.getElementById('categoryForm').reset();
+            showToast(`"${label}" category added`, 'success');
+        });
+    }
+</script>
+</body>
+</html>

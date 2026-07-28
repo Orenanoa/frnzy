@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Collections — frnz-store</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="frnz-style.css" />
+</head>
+<body data-page="collection">
+
+<div id="toast" class="toast"></div>
+
+<header id="siteHeader" class="bg-white border-b border-gray-200/80 sticky top-0 z-50 backdrop-blur-sm bg-white/90"></header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 via-blue-700 to-blue-500 text-white p-8 md:p-14 mb-10 text-center">
+        <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-4 py-1.5 rounded-full mb-4"><i class="fa-solid fa-layer-group mr-1"></i> Curated for you</span>
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-3">Shop by Collection</h1>
+        <p class="text-blue-100 max-w-xl mx-auto">Every category, curated — pick a lane and we'll take it from there.</p>
+    </section>
+
+    <section class="mb-14">
+        <div id="collectionTiles" class="grid grid-cols-2 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section class="mb-14">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <span class="badge bg-emerald-100 text-emerald-600 mb-2">Curated Set</span>
+                <h2 class="text-2xl font-bold text-gray-800">Just Landed</h2>
+            </div>
+            <a href="new_arrivals.html" class="text-blue-600 font-medium text-sm hover:underline">View all <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+        <div id="curatedNew" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
+    </section>
+
+    <section class="mb-14">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <span class="badge bg-red-100 text-red-600 mb-2">On Sale</span>
+                <h2 class="text-2xl font-bold text-gray-800">Marked Down</h2>
+            </div>
+            <a href="shop.html" class="text-blue-600 font-medium text-sm hover:underline">View all <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+        <div id="curatedSale" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
+    </section>
+
+    <section class="mb-4">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <span class="badge mb-2">Top Rated</span>
+                <h2 class="text-2xl font-bold text-gray-800">Customer Favorites</h2>
+            </div>
+            <a href="shop.html?sort=rating" class="text-blue-600 font-medium text-sm hover:underline">View all <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+        <div id="curatedTop" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
+    </section>
+
+</main>
+
+<footer id="siteFooter" class="bg-gray-900 text-gray-300 mt-12"></footer>
+
+<script src="frnz-app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCollectionTiles();
+
+        const products = loadProducts();
+        document.getElementById('curatedNew').innerHTML = products.filter(p => p.isNew).slice(0, 4).map(productCard).join('');
+        document.getElementById('curatedSale').innerHTML = products.filter(p => p.oldPrice).slice(0, 4).map(productCard).join('');
+        document.getElementById('curatedTop').innerHTML = products.slice().sort((a, b) => b.rating - a.rating).slice(0, 4).map(productCard).join('');
+    });
+</script>
+</body>
+</html>

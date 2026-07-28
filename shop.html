@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shop — frnz-store</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="frnz-style.css" />
+</head>
+<body data-page="shop">
+
+<div id="toast" class="toast"></div>
+
+<header id="siteHeader" class="bg-white border-b border-gray-200/80 sticky top-0 z-50 backdrop-blur-sm bg-white/90"></header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <div class="flex items-center gap-2 text-sm text-gray-500 mb-6">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+        <span class="text-gray-800 font-medium">Shop</span>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-8">
+        <!-- Filters sidebar -->
+        <aside class="md:w-64 flex-shrink-0">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 sticky top-24">
+                <h3 class="font-bold text-gray-800 mb-4">Category</h3>
+                <div id="categoryChecklist" class="mb-6"></div>
+
+                <h3 class="font-bold text-gray-800 mb-3">Max Price</h3>
+                <input type="range" id="priceRange" min="20000" max="220000" step="5000" value="220000" class="w-full accent-blue-600 mb-2">
+                <div class="text-sm text-gray-500 mb-6">Up to <span id="priceRangeValue" class="font-semibold text-gray-800">UGX 220,000</span></div>
+
+                <button id="resetFiltersBtn" class="btn-outline w-full justify-center text-sm !py-2"><i class="fa-solid fa-rotate-left"></i> Reset Filters</button>
+            </div>
+        </aside>
+
+        <!-- Product grid -->
+        <div class="flex-1">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-800">All Products</h1>
+                    <p id="shopResultCount" class="text-sm text-gray-500 mt-1">Loading...</p>
+                </div>
+                <select id="shopSort" class="input-box !rounded-full !py-2 !w-auto text-sm">
+                    <option value="default">Sort: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="newest">Newest First</option>
+                </select>
+            </div>
+
+            <div id="shopGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+        </div>
+    </div>
+
+</main>
+
+<footer id="siteFooter" class="bg-gray-900 text-gray-300 mt-12"></footer>
+
+<script src="frnz-app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCategoryChecklist();
+
+        const searchParam = new URLSearchParams(window.location.search).get('search');
+        if (searchParam) document.getElementById('shopSearchInput').value = searchParam;
+
+        renderShopGrid();
+
+        document.getElementById('shopSearchInput').addEventListener('input', renderShopGrid);
+        document.getElementById('shopSort').addEventListener('change', renderShopGrid);
+
+        const priceRange = document.getElementById('priceRange');
+        priceRange.addEventListener('input', () => {
+            document.getElementById('priceRangeValue').textContent = money(priceRange.value);
+            renderShopGrid();
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            document.getElementById('shopSearchInput').value = '';
+            priceRange.value = 220000;
+            document.getElementById('priceRangeValue').textContent = money(220000);
+            document.getElementById('shopSort').value = 'default';
+            window.history.replaceState({}, '', 'shop.html');
+            renderCategoryChecklist();
+            renderShopGrid();
+        });
+    });
+</script>
+</body>
+</html>

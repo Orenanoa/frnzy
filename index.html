@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>frnz-store — Premium E-Commerce</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="frnz-style.css" />
+</head>
+<body data-page="">
+
+<div id="toast" class="toast"></div>
+
+<header id="siteHeader" class="bg-white border-b border-gray-200/80 sticky top-0 z-50 backdrop-blur-sm bg-white/90"></header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8 md:p-16 mb-12 animate-fadeUp">
+        <div class="relative z-10 max-w-2xl">
+            <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+                <i class="fa-solid fa-bolt mr-1"></i> New Collection 2026
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+                Discover <br />Premium <span class="text-yellow-300">Style</span>
+            </h1>
+            <p class="text-blue-100 text-lg mb-6 max-w-md">
+                Curated fashion &amp; accessories delivered across Uganda. Free shipping on orders over UGX 150,000.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="shop.html" class="btn-primary bg-white text-blue-700 hover:bg-gray-100 !shadow-lg">
+                    <i class="fa-solid fa-bag-shopping"></i> Shop Now
+                </a>
+                <a href="collection.html" class="btn-outline border-white text-white hover:bg-white hover:text-blue-700">
+                    <i class="fa-regular fa-compass"></i> Explore
+                </a>
+            </div>
+        </div>
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-yellow-300/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-pink-400/20 rounded-full blur-3xl"></div>
+    </section>
+
+    <section class="mb-12">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Shop by Category</h2>
+            <a href="collection.html" class="text-blue-600 font-medium text-sm hover:underline">View all <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+        <div id="collectionTiles" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </section>
+
+    <section class="mb-12">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Featured Products</h2>
+            <a href="shop.html" class="text-blue-600 font-medium text-sm hover:underline">View all <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+        <div id="featuredProducts" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
+    </section>
+
+    <section class="bg-gray-900 text-white rounded-3xl p-8 md:p-12 mb-12 flex flex-col md:flex-row items-center justify-between">
+        <div>
+            <span class="badge bg-yellow-500/20 text-yellow-300 !px-4 !py-1.5">Limited Offer</span>
+            <h3 class="text-2xl md:text-3xl font-bold mt-2">Summer Sale — Up to 40% Off</h3>
+            <p class="text-gray-400 mt-1">Use code <span class="bg-gray-800 px-3 py-1 rounded-full font-mono text-yellow-300">SUMMER40</span> at checkout</p>
+        </div>
+        <a href="shop.html" class="btn-primary bg-white text-gray-900 hover:bg-gray-100 mt-4 md:mt-0">
+            <i class="fa-solid fa-tag"></i> Shop Sale
+        </a>
+    </section>
+
+    <section class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">What Our Customers Say</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex text-yellow-400 mb-2">★★★★★</div>
+                <p class="text-gray-600 text-sm">"Amazing quality and fast delivery to Kampala. Will definitely shop again!"</p>
+                <div class="flex items-center gap-3 mt-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-600">AK</div>
+                    <div><div class="font-semibold text-sm">Aisha K.</div><div class="text-xs text-gray-400">Kampala, UG</div></div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex text-yellow-400 mb-2">★★★★★</div>
+                <p class="text-gray-600 text-sm">"The sneakers I ordered were exactly as shown. Love the variety on frnz-store."</p>
+                <div class="flex items-center gap-3 mt-4">
+                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center font-bold text-green-600">JM</div>
+                    <div><div class="font-semibold text-sm">John M.</div><div class="text-xs text-gray-400">Jinja, UG</div></div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex text-yellow-400 mb-2">★★★★★</div>
+                <p class="text-gray-600 text-sm">"Great customer support! They helped me track my order easily. Highly recommend."</p>
+                <div class="flex items-center gap-3 mt-4">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center font-bold text-purple-600">RN</div>
+                    <div><div class="font-semibold text-sm">Rebecca N.</div><div class="text-xs text-gray-400">Mbarara, UG</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-blue-50 rounded-3xl p-8 md:p-12 text-center">
+        <h3 class="text-2xl font-bold text-gray-800">Stay in the Loop</h3>
+        <p class="text-gray-500 mt-1 mb-4">Subscribe for exclusive deals, new drops &amp; style tips.</p>
+        <div class="flex flex-col sm:flex-row max-w-md mx-auto gap-3">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" class="input-float flex-1" />
+            <button id="newsletterBtn" class="btn-primary whitespace-nowrap justify-center"><i class="fa-regular fa-envelope"></i> Subscribe</button>
+        </div>
+    </section>
+
+</main>
+
+<footer id="siteFooter" class="bg-gray-900 text-gray-300 mt-12"></footer>
+
+<script src="frnz-app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCollectionTiles();
+        renderFeaturedProducts();
+
+        const newsletterBtn = document.getElementById('newsletterBtn');
+        if (newsletterBtn) {
+            newsletterBtn.addEventListener('click', () => {
+                const email = document.getElementById('newsletterEmail').value.trim();
+                if (!email || !email.includes('@')) { showToast('Enter a valid email address', 'error'); return; }
+                showToast('Subscribed successfully! \uD83C\uDF89', 'success');
+                document.getElementById('newsletterEmail').value = '';
+            });
+        }
+    });
+</script>
+</body>
+</html>
